@@ -70,7 +70,7 @@ find "$SDK_PATH" -type f -exec file {} + | grep -i "elf 64-bit lsb" | grep -i "x
 OUT_FILE="hexagon-sdk-v${VERSION_DIR}-amd64-lnx.tar.xz"
 echo "Creating archive $OUT_FILE..."
 cd Hexagon_SDK
-tar -cJf "../$OUT_FILE" "$VERSION_DIR"
+tar -cf - "$VERSION_DIR" | xz -T0 > "../$OUT_FILE"
 cd ..
 
 echo "Done. Created $OUT_FILE."
